@@ -3,11 +3,13 @@ import styles from "./CourseSearchCard.module.css";
 interface CourseSearchCardProps {
   course: Course;
   onSelect: (course: Course) => void;
+  onViewDetails: (course: Course) => void;
 }
 
 export const CourseSearchCard = ({
   course,
   onSelect,
+  onViewDetails
 }: CourseSearchCardProps) => {
   return (
     <div className={styles.card}>
@@ -23,6 +25,15 @@ export const CourseSearchCard = ({
       >
         Add course
       </button>
+      <button
+        type = "button"
+        className={styles.button}
+        onClick={() => {
+        onViewDetails(course);
+        }}
+        >
+          View details
+        </button>
     </div>
   );
 };

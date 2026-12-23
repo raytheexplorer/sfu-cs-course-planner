@@ -18,6 +18,7 @@ import { Login } from "./pages/Login";
 import { Placeholder } from "./pages/Placeholder";
 import { SignUp } from "./pages/SignUp";
 import { usePlan} from "#services/hooks/usePlan";
+import { CourseDetailsModal } from "#components/CourseDetailsModal/CourseDetailsModal";
 
 function Dashboard() {
   const [activeConcentration, setActiveConcentration] = useState(
@@ -29,6 +30,7 @@ function Dashboard() {
   const [plannerMessage, setPlannerMessage] = useState<string | null>(null);
   const navigate = useNavigate();
   const { currentUser, clearCurrentUser } = useAuth();
+  const [selectedCourseCode, setSelectedCourseCode] = useState<string | null>(null);
 
   const handleSelectCourse = (course: Course) => {
     if (isCoursePlanned(course.id)) {
@@ -56,6 +58,10 @@ function Dashboard() {
     } finally {
       clearCurrentUser();
     }
+  };
+
+  const handleViewCourseDetails = (course: Course) => {
+    setSelectedCourseCode(course.courseCode);
   };
 
   return (
@@ -114,8 +120,16 @@ function Dashboard() {
           selectedTerm={selectedTerm}
           plannedCoursesCount={getPlannedCoursesCount(plannedCourses)}
           onSelectCourse={handleSelectCourse}
+          onViewCourseDetails={handleViewCourseDetails}
         />
       </div>
+
+        {selectedCourseCode !== null && (
+          <CourseDetailsModal
+            courseCode={selectedCourseCode}
+            onClose={() => setSelectedCourseCode(null)}
+          ></CourseDetailsModal>
+        )}
     </main>
   );
 }

@@ -6,12 +6,14 @@ type SearchPanelProps = {
   selectedTerm: string
   plannedCoursesCount: number
   onSelectCourse: (course: Course) => void
+  onViewCourseDetails: (course: Course) => void
 }
 
 export function SearchPanel({
   selectedTerm,
   plannedCoursesCount,
   onSelectCourse,
+  onViewCourseDetails,
 }: SearchPanelProps) {
   return (
     <aside className="search-panel" aria-labelledby="search-heading">
@@ -23,7 +25,10 @@ export function SearchPanel({
         <span className="search-count">{plannedCoursesCount} added</span>
       </div>
       <p className="search-target">Adding to {formatTermLabel(selectedTerm)}</p>
-      <CourseSearch onSelect={onSelectCourse} />
+      <CourseSearch 
+        onSelect={onSelectCourse} 
+        onViewDetails={onViewCourseDetails}
+      />
       <div className="search-panel-footer">
         <span className="footer-sparkle" aria-hidden="true">✦</span>
         <p>Choose a term, then use Add course in a search result.</p>

@@ -6,9 +6,13 @@ import styles from "./CourseSearch.module.css";
 
 interface CourseSearchProps {
   onSelect: (course: Course) => void;
+  onViewDetails: (course: Course) => void;
 }
 
-export const CourseSearch = ({ onSelect }: CourseSearchProps) => {
+export const CourseSearch = ({ 
+  onSelect, 
+  onViewDetails,
+}: CourseSearchProps) => {
   const { allCourses, isLoading, error } = useCourses();
   const [searchQuery, setSearchQuery] = useState<string>("");
 
@@ -69,6 +73,7 @@ const filteredCourses =
                 key={course.id}
                 course={course}
                 onSelect={onSelect}
+                onViewDetails={onViewDetails}
               />
             );
           })}
